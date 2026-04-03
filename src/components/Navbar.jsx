@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import {
+  Home,
   LayoutDashboard,
   ArrowLeftRight,
   Lightbulb,
@@ -28,6 +29,7 @@ const Navbar = () => {
 
   // Navigation links configuration
   const navLinks = [
+    { to: '/', label: 'Home', icon: <Home size={18} />, end: true },
     { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
     { to: '/transactions', label: 'Transactions', icon: <ArrowLeftRight size={18} /> },
     { to: '/insights', label: 'Insights', icon: <Lightbulb size={18} /> },
@@ -46,19 +48,19 @@ const Navbar = () => {
       <div className="container mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
               <span className="text-white font-bold text-sm">Z</span>
             </div>
             <span className="text-lg font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
               Zoryan
             </span>
-          </div>
+          </Link>
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={linkClasses}>
+              <NavLink key={link.to} to={link.to} end={link.end} className={linkClasses}>
                 {link.icon}
                 {link.label}
               </NavLink>
@@ -131,6 +133,7 @@ const Navbar = () => {
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.end}
                 className={linkClasses}
                 onClick={() => setMobileOpen(false)}
               >
